@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+🌷 Misi Berhemah Tinggi
+
+</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#F0D9AF;
+
+padding:30px;
+
+text-align:center;
+
+}
+
+.container{
+
+max-width:850px;
+
+margin:auto;
+
+background:#F7EFDC;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:
+
+0 6px 16px rgba(0,0,0,.12);
+
+}
+
+h1{
+
+color:#6B4F2A;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:#8A623A;
+
+margin-bottom:25px;
+
+}
+
+.question{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#6B4F2A;
+
+margin-bottom:25px;
+
+}
+
+button{
+
+display:block;
+
+width:100%;
+
+padding:15px;
+
+margin:12px 0;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+background:#FFEFC9;
+
+font-size:16px;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#E8D39A;
+
+transform:scale(1.02);
+
+}
+
+.feedback{
+
+font-size:22px;
+
+margin-top:15px;
+
+font-weight:bold;
+
+}
+
+.correct{
+
+color:#228B22;
+
+}
+
+.wrong{
+
+color:#D62828;
+
+}
+
+#next{
+
+display:none;
+
+background:#D8B27C;
+
+color:white;
+
+}
+
+#restart{
+
+display:none;
+
+background:#7DA453;
+
+color:white;
+
+}
+
+#home{
+
+display:none;
+
+background:#B97A56;
+
+color:white;
+
+}
+
+.score{
+
+margin-top:20px;
+
+font-size:22px;
+
+color:#6B4F2A;
+
+}
+
+.badge{
+
+font-size:28px;
+
+margin-top:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+🌷 Misi Berhemah Tinggi
+
+</h1>
+
+<p class="subtitle">
+
+Pilih amalan yang menunjukkan sikap berhemah tinggi.
+
+</p>
+
+<div id="question"
+
+class="question">
+
+</div>
+
+<div id="choices">
+
+</div>
+
+<div id="feedback"
+
+class="feedback">
+
+</div>
+
+<div id="score"
+
+class="score">
+
+</div>
+
+<button id="next">
+
+Soalan Seterusnya ➜
+
+</button>
+
+<button id="restart">
+
+🔄 Main Semula
+
+</button>
+
+<a href="https://kemahiran-belajar.my.canva.site/pendidikan-moral-tahun-3
+"
+
+target="_top">
+
+<button id="home">
+
+🏠 Kembali ke Canva Website
+
+</button>
+
+</a>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+
+q:"Guru membantu anda memahami pelajaran. Apakah tindakan berhemah tinggi?",
+
+a:[
+
+"Mengucapkan terima kasih",
+
+"Terus berjalan pergi"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Pembantu operasi membersihkan kelas.",
+
+a:[
+
+"Menghargai usaha beliau",
+
+"Membuang sampah merata-rata"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Pengawal keselamatan memberi salam.",
+
+a:[
+
+"Membalas salam",
+
+"Tidak mengendahkan"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Guru sedang bercakap di hadapan kelas.",
+
+a:[
+
+"Mendengar dengan sopan",
+
+"Bermain telefon"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Pengusaha kantin melayan murid.",
+
+a:[
+
+"Beratur dengan tertib",
+
+"Memotong barisan"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Kaunselor memberi nasihat.",
+
+a:[
+
+"Mendengar dengan hormat",
+
+"Mengejek"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Anda ingin masuk bilik guru.",
+
+a:[
+
+"Mengetuk pintu dahulu",
+
+"Masuk tanpa izin"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Rakan membantu meminjamkan buku.",
+
+a:[
+
+"Mengucapkan terima kasih",
+
+"Membiarkan sahaja"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Guru memberi tugasan.",
+
+a:[
+
+"Menyiapkannya dengan baik",
+
+"Mengabaikannya"
+
+],
+
+c:0
+
+},
+
+{
+
+q:"Bagaimanakah murid berhemah tinggi berinteraksi dengan warga sekolah?",
+
+a:[
+
+"Bercakap sopan",
+
+"Bercakap kasar"
+
+],
+
+c:0
+
+}
+
+];
+
+let current=0;
+
+let score=0;
+
+const question=
+
+document.getElementById(
+
+"question");
+
+const choices=
+
+document.getElementById(
+
+"choices");
+
+const feedback=
+
+document.getElementById(
+
+"feedback");
+
+const next=
+
+document.getElementById(
+
+"next");
+
+const scoreBox=
+
+document.getElementById(
+
+"score");
+
+function load(){
+
+feedback.innerHTML="";
+
+choices.innerHTML="";
+
+next.style.display="none";
+
+question.innerHTML=
+
+quiz[current].q;
+
+quiz[current].a.forEach(
+
+(ans,index)=>{
+
+let btn=
+
+document.createElement(
+
+"button");
+
+btn.innerHTML=ans;
+
+btn.onclick=
+
+()=>check(index);
+
+choices.appendChild(btn);
+
+});
+
+}
+
+function check(index){
+
+if(index===quiz[current].c){
+
+feedback.innerHTML=
+
+"✅ Betul! +10 Markah";
+
+feedback.className=
+
+"feedback correct";
+
+score+=10;
+
+}
+
+else{
+
+feedback.innerHTML=
+
+"❌ Cuba lagi!";
+
+feedback.className=
+
+"feedback wrong";
+
+}
+
+next.style.display="block";
+
+}
+
+next.onclick=function(){
+
+current++;
+
+if(current<quiz.length){
+
+load();
+
+}
+
+else{
+
+showResult();
+
+}
+
+}
+
+function showResult(){
+
+question.innerHTML=
+
+"🎉 Tahniah!";
+
+choices.innerHTML="";
+
+feedback.innerHTML="";
+
+let badge="";
+
+if(score===100){
+
+badge=
+
+"🏆 Duta Berhemah Tinggi";
+
+}
+
+else if(score>=80){
+
+badge=
+
+"🌟 Murid Contoh";
+
+}
+
+else if(score>=60){
+
+badge=
+
+"😊 Sahabat Prihatin";
+
+}
+
+else{
+
+badge=
+
+"💖 Teruskan Berusaha";
+
+}
+
+scoreBox.innerHTML=
+
+"Jumlah Markah: "
+
++score+
+
+"/100"
+
++
+
+"<div class='badge'>"
+
++
+
+badge+
+
+"</div>";
+
+next.style.display="none";
+
+document.getElementById(
+
+"restart"
+
+).style.display="block";
+
+document.getElementById(
+
+"home"
+
+).style.display="block";
+
+}
+
+document.getElementById(
+
+"restart"
+
+).onclick=function(){
+
+location.reload();
+
+}
+
+load();
+
+</script>
+
+</body>
+
+</html>
